@@ -1,15 +1,9 @@
-# Equipe 03 – Heap Binário (Min-Heap e Max-Heap)
+# Heap Binário (Min-Heap e Max-Heap)
 
 Instituto Federal Baiano – Campus Guanambi
 Curso: Análise e Desenvolvimento de Sistemas
 Disciplina: Estrutura de Dados
 Professor: Reinaldo Cotrim
-
-## Integrantes
-
-- Felipe Andrade dos Santos Carvalho
-- [Nome do integrante 2]
-- [Nome do integrante 3]
 
 ## Descrição do projeto
 
