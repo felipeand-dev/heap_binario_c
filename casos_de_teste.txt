@@ -1,0 +1,45 @@
+Equipe 03 – Heap Binário
+Casos de teste
+
+Para realizar os testes, utilizamos o comando de compilação disponível no README.txt e executamos o
+programa pelo terminal com o comando ./heap.
+
+**Teste 1 – Inserção no Min-Heap**
+
+Utilizamos a opção 1 do menu e inserimos os valores 40, 10, 30, 5 e 20, nessa ordem. Após as inserções,
+utilizamos a opção 9 para visualizar o vetor e a opção 3 para consultar a raiz.
+
+Resultado esperado e obtido:
+- Vetor: [5, 10, 30, 40, 20]
+- Raiz: 5
+
+**Teste 2 – Remoção no Min-Heap**
+
+Utilizando o mesmo vetor do teste anterior, selecionamos a opção 2 para remover a raiz. Em seguida,
+utilizamos as opções 9 e 3 para verificar como ficaram o vetor e a nova raiz.
+
+Resultado esperado e obtido:
+- Valor removido: 5
+- Vetor: [10, 20, 30, 40]
+- Nova raiz: 10
+
+**Teste 3 – Inserção no Max-Heap**
+
+Encerramos o programa pela opção 0 e executamos novamente. Dessa vez, utilizamos a opção 5 para inserir os
+valores 40, 10, 30, 50 e 20, nessa ordem. Depois, utilizamos a opção 9 para visualizar o vetor e a opção 7 para
+ consultar a raiz.
+
+Resultado esperado e obtido:
+- Vetor: [50, 40, 30, 10, 20]
+- Raiz: 50
+
+**Teste 4 – Remoção no Max-Heap**
+
+Com os valores do teste anterior, utilizamos a opção 6 para remover a raiz. Após a remoção, utilizamos as opções 9 e 7 para verificar a reorganização do vetor e consultar a nova raiz.
+
+Resultado esperado e obtido:
+- Valor removido: 50
+- Vetor: [40, 20, 30, 10]
+- Nova raiz: 40
+
+Todos os testes apresentaram os resultados esperados, mantendo as propriedades do Min-Heap e do Max-Heap após as operações de inserção e remoção.
