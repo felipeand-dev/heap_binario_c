@@ -26,9 +26,13 @@ Os dados são armazenados em memória durante a execução do programa.
 
 ## Compilação
 
-Acesse a pasta codigo e execute o seguinte comando no terminal:
+Na raiz do repositório, compile com o Makefile.
 
-    gcc -std=c11 -Wall -Wextra main.c insercao.c remocao.c visualizacao.c -o heap
+    make
+
+Para compilar diretamente com o GCC, execute este comando na pasta dos arquivos .c.
+
+    gcc -std=c11 -Wall -Wextra -Wpedantic -Werror main.c insercao.c remocao.c visualizacao.c -o heap
 
 ## Execução
 

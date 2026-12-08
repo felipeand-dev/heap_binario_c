@@ -1,8 +1,8 @@
 CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -Werror
-FONTES = main.c insercao.c remocao.c visualizacao.c
+FONTES = Heap/main.c Heap/insercao.c Heap/remocao.c Heap/visualizacao.c
 
-heap: $(FONTES) heap.h
+heap: $(FONTES) Heap/heap.h Makefile
 	$(CC) $(CFLAGS) $(FONTES) -o $@
 
 .PHONY: clean
