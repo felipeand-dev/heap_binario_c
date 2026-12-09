@@ -1,88 +1,62 @@
 #include <stdio.h>
 #include "heap.h"
 
-static const char *nome_heap(TipoHeap tipo)
+static int preparar_exibicao(const Heap *h)
 {
-    return tipo == MIN_HEAP ? "Min-Heap" : "Max-Heap";
-}
+    if (h == NULL)
+    {
+        printf("Heap invalido.\n");
+        return 0;
+    }
 
-static void exibir_oferta(const Oferta *oferta)
-{
-    printf("ID: %lu | Valor: %d", oferta->id, oferta->valor);
+    printf("%s\n", h->tipo == MIN_HEAP ? "Min-Heap" : "Max-Heap");
+
+    if (h->tamanho <= 0)
+    {
+        printf("Estrutura vazia.\n");
+        return 0;
+    }
+
+    return 1;
 }
 
 void exibir_vetor(const Heap *h)
 {
     int i;
 
-    if (h == NULL)
+    if (!preparar_exibicao(h))
     {
-        printf("Heap invalido.\n");
         return;
     }
 
-    printf("%s\n", nome_heap(h->tipo));
-
-    if (h->tamanho <= 0)
-    {
-        printf("Estrutura vazia.\n");
-        return;
-    }
-
-    printf("Indice: ");
+    printf("Indice    ID     Valor\n");
     for (i = 0; i < h->tamanho; i++)
     {
-        printf("[%d] ", i);
+        printf("%-10d%-6lu %d\n", i, h->dados[i].id, h->dados[i].valor);
     }
-
-    printf("\nDados:  ");
-    for (i = 0; i < h->tamanho; i++)
-    {
-        printf("[");
-        exibir_oferta(&h->dados[i]);
-        printf("] ");
-    }
-
-    printf("\nRaiz: ");
-    exibir_oferta(&h->dados[0]);
-    printf("\n");
+    printf("Raiz: %d\n", h->dados[0].valor);
 }
 
 void exibir_arvore(const Heap *h)
 {
-    int inicio = 0;
-    int fim = 0;
-    int nivel = 0;
-    int i;
+    int i = 0;
+    int fim = 1;
+    int nivel;
 
-    if (h == NULL)
+    if (!preparar_exibicao(h))
     {
-        printf("Heap invalido.\n");
         return;
     }
 
-    printf("%s\n", nome_heap(h->tipo));
-
-    if (h->tamanho <= 0)
+    for (nivel = 0; i < h->tamanho; nivel++)
     {
-        printf("Estrutura vazia.\n");
-        return;
-    }
-
-    while (inicio < h->tamanho)
-    {
-        printf("Nivel %d: ", nivel);
-
-        for (i = inicio; i <= fim && i < h->tamanho; i++)
+        printf("Nivel %d:", nivel);
+        while (i < fim && i < h->tamanho)
         {
-            printf("[%d: ID %lu, valor %d] ",
-                   i, h->dados[i].id, h->dados[i].valor);
+            printf(" %d", h->dados[i].valor);
+            i++;
         }
-
         printf("\n");
-
-        inicio = (2 * inicio) + 1;
-        fim = (2 * fim) + 2;
-        nivel++;
+        fim = 2 * fim + 1;
     }
 }

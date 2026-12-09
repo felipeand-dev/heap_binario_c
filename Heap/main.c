@@ -1,45 +1,5 @@
 #include <stdio.h>
-#include "heap.h"
-
-static int ler_inteiro(int *valor)
-{
-    char linha[64];
-    char extra;
-    unsigned tamanho = 0;
-    int caractere;
-    long long numero;
-
-    while ((caractere = getchar()) != '\n' && caractere != EOF)
-    {
-        if (tamanho < sizeof linha - 1 && caractere != '\0')
-        {
-            linha[tamanho++] = (char)caractere;
-        }
-        else
-        {
-            tamanho = sizeof linha;
-        }
-    }
-
-    if (caractere == EOF && tamanho == 0)
-    {
-        return 0;
-    }
-
-    if (tamanho < sizeof linha)
-    {
-        linha[tamanho] = '\0';
-        if (sscanf(linha, "%11lld %c", &numero, &extra) == 1 &&
-            numero >= -2147483648LL && numero <= 2147483647LL)
-        {
-            *valor = (int)numero;
-            return 1;
-        }
-    }
-
-    printf("Entrada invalida. Digite um inteiro de -2147483648 a 2147483647.\n");
-    return -1;
-}
+#include "ofertas.h"
 
 static void exibir_menu(void)
 {
@@ -67,7 +27,6 @@ int main(void)
 {
     Heap vendas;
     Heap compras;
-    Oferta oferta;
     unsigned long proximo_id = 1;
     int opcao;
     int leitura;
@@ -79,53 +38,28 @@ int main(void)
     {
         exibir_menu();
         leitura = ler_inteiro(&opcao);
-        if (leitura != 1)
+        if (leitura == 0)
         {
+            break;
+        }
+        if (leitura < 0)
+        {
+            printf("Entrada invalida. Digite o numero da opcao.\n");
             continue;
         }
 
         switch (opcao)
         {
         case 1:
-            printf("Valor da oferta de venda: ");
-            leitura = ler_inteiro(&oferta.valor);
-            if (leitura != 1)
-            {
-                break;
-            }
-
-            oferta.id = proximo_id;
-            if (inserir(&vendas, oferta))
-            {
-                printf("Oferta cadastrada: ID %lu | Valor: %d\n", oferta.id, oferta.valor);
-                proximo_id++;
-            }
-            else
-            {
-                printf("Estrutura cheia.\n");
-            }
+            leitura = cadastrar_oferta(&vendas, &proximo_id, "Valor da oferta de venda: ");
             break;
 
         case 2:
-            if (remover_raiz(&vendas, &oferta))
-            {
-                printf("Oferta removida: ID %lu | Valor: %d\n", oferta.id, oferta.valor);
-            }
-            else
-            {
-                printf("Estrutura vazia.\n");
-            }
+            remover_oferta(&vendas);
             break;
 
         case 3:
-            if (consultar_raiz(&vendas, &oferta))
-            {
-                printf("Melhor oferta: ID %lu | Valor: %d\n", oferta.id, oferta.valor);
-            }
-            else
-            {
-                printf("Estrutura vazia.\n");
-            }
+            consultar_oferta(&vendas);
             break;
 
         case 4:
@@ -134,45 +68,15 @@ int main(void)
             break;
 
         case 5:
-            printf("Valor da oferta de compra: ");
-            leitura = ler_inteiro(&oferta.valor);
-            if (leitura != 1)
-            {
-                break;
-            }
-
-            oferta.id = proximo_id;
-            if (inserir(&compras, oferta))
-            {
-                printf("Oferta cadastrada: ID %lu | Valor: %d\n", oferta.id, oferta.valor);
-                proximo_id++;
-            }
-            else
-            {
-                printf("Estrutura cheia.\n");
-            }
+            leitura = cadastrar_oferta(&compras, &proximo_id, "Valor da oferta de compra: ");
             break;
 
         case 6:
-            if (remover_raiz(&compras, &oferta))
-            {
-                printf("Oferta removida: ID %lu | Valor: %d\n", oferta.id, oferta.valor);
-            }
-            else
-            {
-                printf("Estrutura vazia.\n");
-            }
+            remover_oferta(&compras);
             break;
 
         case 7:
-            if (consultar_raiz(&compras, &oferta))
-            {
-                printf("Melhor oferta: ID %lu | Valor: %d\n", oferta.id, oferta.valor);
-            }
-            else
-            {
-                printf("Estrutura vazia.\n");
-            }
+            consultar_oferta(&compras);
             break;
 
         case 8:

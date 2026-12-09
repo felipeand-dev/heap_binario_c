@@ -10,7 +10,6 @@ void inicializar(Heap *h, TipoHeap tipo)
 int inserir(Heap *h, Oferta oferta)
 {
     int i;
-    int pai;
 
     if (h->tamanho == MAX_HEAP_CAP)
     {
@@ -23,7 +22,7 @@ int inserir(Heap *h, Oferta oferta)
 
     while (i > 0)
     {
-        pai = (i - 1) / 2;
+        int pai = (i - 1) / 2;
         if (!tem_prioridade(h->tipo, h->dados[i].valor, h->dados[pai].valor))
         {
             break;

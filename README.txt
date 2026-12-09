@@ -26,7 +26,7 @@ Na raiz do repositório, compile com o Makefile.
 
 Para compilar diretamente com o GCC, execute este comando na pasta dos arquivos .c.
 
-    gcc -std=c11 -Wall -Wextra -Wpedantic -Werror main.c insercao.c remocao.c visualizacao.c -o heap
+    gcc -std=c11 -Wall -Wextra -Wpedantic -Werror main.c ofertas.c insercao.c remocao.c visualizacao.c -o heap
 
 ## Execução
 
@@ -35,6 +35,8 @@ Após a compilação, execute:
     ./heap
 
 Selecione a operação desejada no menu e siga as instruções apresentadas no terminal. Para encerrar o programa, selecione a opção 0.
+
+No cadastro, digite um inteiro de 1 a 2147483647. Para uma entrada inválida, o programa pede outro valor.
 
 ## Casos de teste
 

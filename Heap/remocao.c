@@ -4,9 +4,6 @@
 int remover_raiz(Heap *h, Oferta *removida)
 {
     int i = 0;
-    int esquerda;
-    int direita;
-    int melhor;
 
     if (h->tamanho == 0)
     {
@@ -15,18 +12,13 @@ int remover_raiz(Heap *h, Oferta *removida)
 
     *removida = h->dados[0];
     h->tamanho--;
-    if (h->tamanho == 0)
-    {
-        return 1;
-    }
-
     h->dados[0] = h->dados[h->tamanho];
 
     while (2 * i + 1 < h->tamanho)
     {
-        esquerda = 2 * i + 1;
-        direita = 2 * i + 2;
-        melhor = esquerda;
+        int esquerda = 2 * i + 1;
+        int direita = esquerda + 1;
+        int melhor = esquerda;
 
         if (direita < h->tamanho &&
             tem_prioridade(h->tipo, h->dados[direita].valor, h->dados[esquerda].valor))
